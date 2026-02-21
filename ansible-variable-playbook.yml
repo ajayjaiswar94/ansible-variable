@@ -4,14 +4,14 @@
   become: yes
   remote_user: ansible
   roles:
-    - custom-role
+    - custom-roles
 
   environment:
     EXAMPLE: "Foo bar"
     MY_VAR: "my variable"
 
 
-  task:
+  tasks:
   ## ENV variable at playbook level
     - name: environment at playbook level
       ansible.builtin.command: "echo $EXAMPLE"
