@@ -6,10 +6,20 @@
   roles:
     - custom-role
 
-  vars:
-    main_playbook_variable: "hello, world i am in new playbook"
+  environment:
+    EXAMPLE: "Foo bar"
+    MY_VAR: "my variable"
 
-  tasks:
-    - name: String Variable from - main_playbook_variable
-      debug:
-        var: main_playbook_variable
+
+  task:
+  ## ENV variable at playbook level
+    - name: environment at playbook level
+      ansible.builtin.command: "echo $EXAMPLE"
+
+    - name: environment at for this task only
+      environment:
+        MY_TASK_LEVEL_VARIABLE: "hELLO WORLD"
+      ansible.builtin.command: "echo $MY_TASK_LEVEL_VARIABLE"
+
+    - name: tesing the both level ansible playbook variable
+      ansible.builtin.command: "echo $EXAMPLE $MY_TASK_LEVEL_VARIABLE"
