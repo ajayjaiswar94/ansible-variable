@@ -1,0 +1,15 @@
+---
+- name: variable example
+  hosts: all
+  become: yes
+  remote_user: ansible
+  roles:
+    - custom-role
+
+  vars:
+    main_playbook_variable: "hello, world i am in new playbook"
+
+  tasks:
+    - name: String Variable from - main_playbook_variable
+      debug:
+        var: main_playbook_variable
